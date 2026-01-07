@@ -1,0 +1,44 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "BillingFullAccess",
+      "Effect": "Allow",
+      "Action": [
+        "aws-portal:*Billing",
+        "aws-portal:*Usage",
+        "aws-portal:*PaymentMethods",
+        "budgets:*",
+        "ce:*",
+        "cur:*",
+        "pricing:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CostExplorerAccess",
+      "Effect": "Allow",
+      "Action": [
+        "ce:GetCostAndUsage",
+        "ce:GetCostForecast",
+        "ce:GetReservationUtilization",
+        "ce:GetReservationCoverage",
+        "ce:GetSavingsPlansUtilization",
+        "ce:GetSavingsPlansCoverage"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "S3BillingReportsAccess",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::*-billing-reports",
+        "arn:aws:s3:::*-billing-reports/*"
+      ]
+    }
+  ]
+}

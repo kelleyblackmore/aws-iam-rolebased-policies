@@ -1,0 +1,34 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "QuickSightUserAccess",
+      "Effect": "Allow",
+      "Action": [
+        "quicksight:CreateDataSet",
+        "quicksight:DescribeDataSet",
+        "quicksight:ListDataSets",
+        "quicksight:PassDataSet",
+        "quicksight:CreateDataSource",
+        "quicksight:DescribeDataSource",
+        "quicksight:ListDataSources",
+        "quicksight:PassDataSource",
+        "quicksight:CreateAnalysis",
+        "quicksight:DescribeAnalysis",
+        "quicksight:ListAnalyses",
+        "quicksight:CreateDashboard",
+        "quicksight:DescribeDashboard",
+        "quicksight:ListDashboards"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RDSDescribeAccess",
+      "Effect": "Allow",
+      "Action": [
+        "rds:Describe*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

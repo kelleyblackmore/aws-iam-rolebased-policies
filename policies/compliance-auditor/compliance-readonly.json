@@ -1,0 +1,91 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ComplianceServices",
+      "Effect": "Allow",
+      "Action": [
+        "config:Describe*",
+        "config:Get*",
+        "config:List*",
+        "config:BatchGet*",
+        "config:SelectResourceConfig",
+        "guardduty:Get*",
+        "guardduty:List*",
+        "securityhub:Get*",
+        "securityhub:List*",
+        "securityhub:Describe*",
+        "inspector2:List*",
+        "inspector2:Get*",
+        "inspector2:Describe*",
+        "macie2:Get*",
+        "macie2:List*",
+        "macie2:Describe*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AuditAndLogging",
+      "Effect": "Allow",
+      "Action": [
+        "cloudtrail:Get*",
+        "cloudtrail:Describe*",
+        "cloudtrail:List*",
+        "cloudtrail:LookupEvents",
+        "logs:Describe*",
+        "logs:Get*",
+        "logs:FilterLogEvents",
+        "logs:StartQuery",
+        "logs:StopQuery",
+        "logs:GetQueryResults"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "IAMComplianceRead",
+      "Effect": "Allow",
+      "Action": [
+        "iam:Get*",
+        "iam:List*",
+        "iam:GenerateCredentialReport",
+        "iam:GenerateServiceLastAccessedDetails",
+        "access-analyzer:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EncryptionAndSecrets",
+      "Effect": "Allow",
+      "Action": [
+        "kms:Describe*",
+        "kms:Get*",
+        "kms:List*",
+        "secretsmanager:DescribeSecret",
+        "secretsmanager:ListSecrets",
+        "ssm:DescribeParameters",
+        "ssm:GetParameters",
+        "ssm:GetParameter"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "OrganizationsRead",
+      "Effect": "Allow",
+      "Action": [
+        "organizations:Describe*",
+        "organizations:List*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BackupAndDR",
+      "Effect": "Allow",
+      "Action": [
+        "backup:List*",
+        "backup:Describe*",
+        "backup:Get*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

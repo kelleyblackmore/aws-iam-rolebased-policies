@@ -1,0 +1,50 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "EMRClusterAccess",
+      "Effect": "Allow",
+      "Action": [
+        "elasticmapreduce:DescribeCluster",
+        "elasticmapreduce:ListClusters",
+        "elasticmapreduce:ListSteps",
+        "elasticmapreduce:DescribeStep",
+        "elasticmapreduce:ListBootstrapActions",
+        "elasticmapreduce:ListInstanceFleets",
+        "elasticmapreduce:ListInstanceGroups",
+        "elasticmapreduce:ListInstances"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EMRNotebookAccess",
+      "Effect": "Allow",
+      "Action": [
+        "elasticmapreduce:CreateEditor",
+        "elasticmapreduce:DescribeEditor",
+        "elasticmapreduce:ListEditors",
+        "elasticmapreduce:StartEditor",
+        "elasticmapreduce:StopEditor",
+        "elasticmapreduce:DeleteEditor",
+        "elasticmapreduce:OpenEditorInConsole"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "S3AccessForEMR",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:ListBucket",
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::emr-notebooks-*",
+        "arn:aws:s3:::emr-notebooks-*/*",
+        "arn:aws:s3:::emr-data-*",
+        "arn:aws:s3:::emr-data-*/*"
+      ]
+    }
+  ]
+}

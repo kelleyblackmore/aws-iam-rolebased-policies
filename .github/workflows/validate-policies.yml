@@ -1,0 +1,64 @@
+name: Validate IAM Policies
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+jobs:
+  validate-json:
+    runs-on: ubuntu-latest
+    name: Validate IAM Policy JSON Files
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install AWS CLI and dependencies
+        run: |
+          pip install awscli boto3
+
+      - name: Validate JSON syntax
+        run: |
+          echo "Validating JSON syntax for all policy files..."
+          find policies -type f -name "*.json" | while read file; do
+            echo "Checking: $file"
+            if ! jq empty "$file" 2>/dev/null; then
+              echo "ERROR: Invalid JSON in $file"
+              exit 1
+            else
+              echo "✓ Valid JSON: $file"
+            fi
+          done
+
+      - name: Validate with AWS CLI
+        run: |
+          echo "Validating policies with AWS CLI..."
+          python scripts/validate_with_aws_cli.py
+
+      - name: Validate IAM policy structure
+        run: |
+          echo "Validating IAM policy structure..."
+          python scripts/validate_iam_policies.py
+
+      - name: Check for best practices
+        run: |
+          echo "Checking IAM policy best practices..."
+          python scripts/check_policy_best_practices.py
+
+      - name: Summary
+        if: success()
+        run: |
+          echo "✓ All IAM policies are valid!"
+          echo "Total policies validated: $(find policies -type f -name '*.json' | wc -l)"

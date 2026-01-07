@@ -1,0 +1,34 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudWatchLogsReadAccess",
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogGroups",
+        "logs:DescribeLogStreams",
+        "logs:GetLogEvents",
+        "logs:FilterLogEvents",
+        "logs:StartQuery",
+        "logs:StopQuery",
+        "logs:DescribeQueries",
+        "logs:GetQueryResults"
+      ],
+      "Resource": [
+        "arn:aws:logs:*:*:log-group:/aws/lambda/dev-*",
+        "arn:aws:logs:*:*:log-group:/aws/lambda/dev-*:*",
+        "arn:aws:logs:*:*:log-group:/aws/ecs/dev-*",
+        "arn:aws:logs:*:*:log-group:/aws/ecs/dev-*:*"
+      ]
+    },
+    {
+      "Sid": "CloudWatchLogsInsights",
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeQueryDefinitions",
+        "logs:GetLogGroupFields"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "WAFManagement",
+      "Effect": "Allow",
+      "Action": [
+        "wafv2:*",
+        "waf:*",
+        "waf-regional:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ShieldManagement",
+      "Effect": "Allow",
+      "Action": [
+        "shield:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CloudFrontForWAF",
+      "Effect": "Allow",
+      "Action": [
+        "cloudfront:GetDistribution",
+        "cloudfront:GetDistributionConfig",
+        "cloudfront:ListDistributions",
+        "cloudfront:UpdateDistribution"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "FirewallManager",
+      "Effect": "Allow",
+      "Action": [
+        "fms:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "LoggingForWAF",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents",
+        "logs:DescribeLogGroups"
+      ],
+      "Resource": "arn:aws:logs:*:*:log-group:aws-waf-logs-*"
+    }
+  ]
+}

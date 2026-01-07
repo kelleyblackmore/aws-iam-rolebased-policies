@@ -1,0 +1,64 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOnlyAccessForSupport",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:Describe*",
+        "s3:GetBucketLocation",
+        "s3:ListAllMyBuckets",
+        "rds:Describe*",
+        "cloudwatch:Describe*",
+        "cloudwatch:Get*",
+        "cloudwatch:List*",
+        "logs:Describe*",
+        "logs:Get*",
+        "logs:FilterLogEvents",
+        "iam:GetUser",
+        "iam:ListUsers",
+        "iam:GetGroup",
+        "iam:ListGroups"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AWSSupportAccess",
+      "Effect": "Allow",
+      "Action": [
+        "support:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "HealthAndTrustedAdvisor",
+      "Effect": "Allow",
+      "Action": [
+        "health:Describe*",
+        "trustedadvisor:Describe*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "IAMPasswordReset",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetLoginProfile",
+        "iam:UpdateLoginProfile",
+        "iam:CreateLoginProfile"
+      ],
+      "Resource": "arn:aws:iam::*:user/*"
+    },
+    {
+      "Sid": "MFADeviceManagement",
+      "Effect": "Allow",
+      "Action": [
+        "iam:DeactivateMFADevice",
+        "iam:EnableMFADevice",
+        "iam:ListMFADevices",
+        "iam:ResyncMFADevice"
+      ],
+      "Resource": "arn:aws:iam::*:user/*"
+    }
+  ]
+}

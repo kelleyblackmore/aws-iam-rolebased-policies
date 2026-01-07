@@ -1,0 +1,63 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "VPCFullAccess",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:*Vpc*",
+        "ec2:*Subnet*",
+        "ec2:*Gateway*",
+        "ec2:*Route*",
+        "ec2:*NetworkAcl*",
+        "ec2:*SecurityGroup*",
+        "ec2:*NetworkInterface*",
+        "ec2:*Address*",
+        "ec2:*FlowLogs*",
+        "ec2:Describe*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DirectConnectAccess",
+      "Effect": "Allow",
+      "Action": [
+        "directconnect:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "Route53Access",
+      "Effect": "Allow",
+      "Action": [
+        "route53:*",
+        "route53domains:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CloudFrontAccess",
+      "Effect": "Allow",
+      "Action": [
+        "cloudfront:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "GlobalAcceleratorAccess",
+      "Effect": "Allow",
+      "Action": [
+        "globalaccelerator:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "TransitGatewayAccess",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:*TransitGateway*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
